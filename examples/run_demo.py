@@ -76,10 +76,10 @@ def show_client(store: InMemoryStore, client_id: str, today: date, labels: dict,
               f"{ev['delivered']} delivered (rate {ev['reach_rate']}), too thin to learn from.")
 
     print(f"\n  Not-a-buyer contacts in the top {TOP_N}:")
-    print(f"    keyword ICP, no buyer gate   {not_buyers_in_top(naive, labels, client_id):>2}")
-    print(f"    keyword ICP + buyer gate     {not_buyers_in_top(gated, labels, client_id):>2}")
-    print(f"    client strategy + gate + learning  "
-          f"{not_buyers_in_top(full, labels, client_id):>2}")
+    for label, ranking in (("keyword ICP, no buyer gate", naive),
+                           ("keyword ICP + buyer gate", gated),
+                           ("client strategy + gate + learning", full)):
+        print(f"    {label:<36}{not_buyers_in_top(ranking, labels, client_id):>3}")
 
     print("\n  Top 5 of the scan list (score orders the list; rank is the tier-first A-B-C order,")
     print("  which also counts contacts in suggestion cooldown):")
