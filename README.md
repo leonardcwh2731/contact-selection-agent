@@ -9,7 +9,7 @@ Every weekday each client gets 3 people from their own network to reconnect with
 ## What this does
 
 - **Tiers** every contact A to E with fixed, explainable rules, and gives A, B and C one gapless rank.
-- **Scores** each reachable contact out of 100 on ICP fit, relationship history, network reach and fresh signals, with a reason for every point.
+- **Scores** each reachable contact out of 100 on ICP fit, relationship history, network reach and fresh signals (example weights 40/30/20/10), with a reason for every point.
 - **Demotes** vendors, suppliers, newsletters and one-sided threads with a buyer-fit gate, without ever deleting them.
 - **Learns** from the client's behaviour: who they reached out to, who they ignored, who they reported as a bad contact, with minimum samples so thin histories stay silent.
 - **Plugs in** a per-client ICP strategy through a small registry, so "good" can mean different things for different clients.
