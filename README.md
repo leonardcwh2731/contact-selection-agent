@@ -6,7 +6,7 @@
 
 Every weekday each client gets 3 people from their own network to reconnect with. An operator was scanning about 600 eligible contacts per client by hand to pick those 3. Keyword ICP matching made it worse: it promoted the wrong side of the deal (software platforms the client integrates with, suppliers the client pays, rival agencies), because those companies use the same words as the client's buyers. Every client defines a good contact differently, and the ranking should learn from what each client actually does without over-learning from a thin history.
 
-Before this agent we tried two other ways to get better contacts in front of founders, and both did not work: a [relationship cleaning game](https://github.com/leonardcwh2731/relationship-cleaning-game) where founders reviewed their own list (too much of their time), and [warm intro discovery](https://github.com/leonardcwh2731/warm-intro-discovery) (agencies don't ask for introductions that way). This agent replaced both: it does the cleaning and choosing automatically and learns from what the founder actually does.
+Before this agent we tried a [relationship cleaning game](https://github.com/leonardcwh2731/relationship-cleaning-game), where founders reviewed and corrected their own contact list. It took too much of their time and added work to their plate, so this agent replaced it: it does the cleaning and choosing automatically and learns from what the founder actually does.
 
 ## What this does
 
