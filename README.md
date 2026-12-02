@@ -36,13 +36,20 @@ flowchart LR
     L --> PK["Pick 3 and<br/>draft emails<br/>(Claude)"]
 ```
 
-1. **Sort into tiers A to E.** Do-not-contact is E. An unverified email is D. Then the client's own buyer rules (their ideal client profile, or ICP) split the rest: an ICP client or prospect is A, a non-ICP past client is B, a non-ICP prospect is C. A connector is C if there is a business opportunity (a good chance to reactivate, referrals, open threads), else E. ICP fit is checked before the E test, so an ICP fit never lands in E.
+1. **Sort into tiers A to E.** Do-not-contact is E. An unverified email is D. Then the client's own buyer rules (their ideal client profile, or ICP) split the rest: an ICP client or prospect is A, a non-ICP past client is B, a non-ICP prospect is C. A connector is C if there is a business opportunity (a good chance to reactivate, referrals, open threads), else E. ICP fit is checked before the E test, so an ICP fit never lands in E. (This is the rule set the demo implements; production has since changed it, see below.)
 2. **Score out of 100.** Four parts in the operator's priority order: ideal client fit 40, shared history 30, network 20, signals 10. Network counts *different* past companies, because three promotions at one employer open one account, not three. Signals only count when fresh and relevant to the person's job.
 3. **Push vendors down.** Evidence from the relationship that the person sells to the client comes first, then a short list of supplier words, then the client's own "not a fit" description, read so that a "not" is understood. "Must be a brand, not an agency" turns agencies away; "we sell to independent agencies" keeps them.
 4. **Learn from past picks.** People the client actually emailed teach what a good pick looks like (job title and company words). Bad-contact reports teach what a bad one looks like. Suggestions the client ignored are a small nudge, used only for clients who act on most suggestions.
 5. **Order the list to scan.** The score orders the pool. Contacts already suggested stay out while they cool down. Anything that could not be scored goes below the scored block instead of mixing two scales.
 
-The score itself is fixed rules, with no AI. The language work sits before it (Claude Haiku labels ideal-client fit and the shape of the relationship) and after it (Claude Sonnet drafts the daily emails for the 3 picks). More detail: [docs/architecture.md](docs/architecture.md).
+The score itself is fixed rules, with no AI. The language work sits before it (Claude Haiku labels ideal-client fit and the shape of the relationship) and after it (the operator takes the 3 picks from the top of the list, helped by a Recommend button that proposes them, and Claude Sonnet drafts the emails).
+
+### Where the demo differs from production
+
+- **Tier rules.** The demo uses the tier rules production ran in May 2026. Since 2026-06-19 production splits the reachable contacts differently: not an ICP fit is C; an ICP fit with client evidence (billing, revenue or a delivered project) is A; any other ICP fit is B. An ICP client who has been silent for more than six months is treated as a past client and drops to B. The business-opportunity test for E is gone; E comes from do-not-contact or from an automatic newsletter, cold-outreach, vendor, competitor or co-worker verdict.
+- **Unverified email.** Production keeps a contact out of D when its stored address is on its current company's domain.
+- **Word support.** The learning layer needs 3 contacts per pattern word here; production uses 2 (raised for the fixtures).
+- **Schedule.** Production runs the agent inside the nightly maintenance run, opt-in per client, after every step that refreshes the data it reads. The demo runs it once over fixtures. More detail: [docs/architecture.md](docs/architecture.md).
 
 ## Results in production
 

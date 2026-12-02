@@ -35,10 +35,16 @@ ran as the last step of the weekly maintenance run.
 An early version counted positions. Three promotions inside one employer looked
 like broad reach. Now counts distinct past companies.
 
-## 2026-06-01: Gapless rank over the reachable set
+## 2026-06-19: Tiers split by ICP, then by client evidence
+The tier rules were rebuilt: not an ICP fit is C, an ICP fit with client evidence
+(billing, revenue or a delivered project) is A, any other ICP fit is B. The
+business-opportunity test for E was removed. The demo in this repo keeps the
+earlier rules below.
+
+## 2026-06-01: The window counts usable contacts only
 "Top 100" used to mean 100 raw rank rows, many of them unreachable or unsuitable.
-The rank now runs continuously through A, B and C only, so the window always means
-that many usable contacts.
+The window now skips rows without a reachable email, a job title and company, or a
+relationship narrative, so it always means that many usable contacts.
 
 ## 2026-05-30: ICP checked before the "no opportunity" test
 A contact that fit the client's ICP could still land in E if it was labelled a

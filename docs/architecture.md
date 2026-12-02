@@ -1,7 +1,8 @@
 # Architecture
 
-The selection agent runs once per client per week, after the data it reads has
-been refreshed (enrichment, relationship extraction, signal detection). It reads
+In production the selection agent runs inside the nightly maintenance run (the weekly run,
+plus the weekday runs for clients who turn that on), after the data it reads has been
+refreshed (enrichment, relationship extraction, signal detection). It is opt-in per client. It reads
 three things and writes one.
 
 ```mermaid
@@ -61,7 +62,9 @@ flowchart TD
 
 ## What runs where in production
 
-In production the inputs live in Supabase Postgres and the agent is one step of a nightly
-maintenance package. It runs last, after every step that refreshes the data it
-reads, so the ranking is never a week stale. This repo replaces the database with
+In production the inputs live in Supabase Postgres and the agent is one step of the nightly
+maintenance package. It runs after every step that refreshes the data it reads (the
+steps after it only rebuild the dashboard, back up and record outside events), so the
+ranking never lags the data. Production's tier rules differ from `tiering.py`; see the
+README section "Where the demo differs from production". This repo replaces the database with
 an in-memory store and SQLite, and the refresh steps with fixtures.
