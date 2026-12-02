@@ -18,19 +18,19 @@ Every weekday each client gets 3 people from their own network to reconnect with
 
 ```mermaid
 flowchart LR
-    C[Contacts in Supabase Postgres<br/>enriched + extracted<br/>ICP + relationship labels by Claude Haiku] --> T{Tiering}
+    C["Contacts in Supabase<br/>Postgres<br/>enriched + extracted<br/>ICP + relationship<br/>labels by Claude<br/>Haiku"] --> T{Tiering}
     P[Client profile<br/>ICP + anti-ICP prose] --> S[ICP strategy<br/>registry]
     S --> T
     T -- "D: unreachable<br/>E: do-not-contact /<br/>no opportunity" --> X[Kept, not ranked]
     T -- "A / B / C" --> R[Gapless rank<br/>A then B then C]
-    R --> SC[100-point score<br/>ICP 40 · history 30<br/>network 20 · signals 10]
+    R --> SC["100-point score<br/>ICP 40 · history 30<br/>network 20 · signals<br/>10"]
     S --> SC
-    SC --> BF[Buyer-fit gate<br/>evidence → lexicon → anti-ICP]
-    H[Client history<br/>reached / ignored / reported] --> EV[Evidence<br/>min samples, per client]
+    SC --> BF["Buyer-fit gate<br/>evidence → lexicon →<br/>anti-ICP"]
+    H["Client history<br/>reached / ignored /<br/>reported"] --> EV["Evidence<br/>min samples, per<br/>client"]
     EV --> ADJ[Learned adjustment]
     BF --> ADJ
-    ADJ --> L[Scan list<br/>scored first, then unscored]
-    L --> PK[Operator / Claude Sonnet<br/>picks 3 + drafts emails]
+    ADJ --> L["Scan list<br/>scored first, then<br/>unscored"]
+    L --> PK["Operator / Claude<br/>Sonnet<br/>picks 3 + drafts<br/>emails"]
 ```
 
 1. **Tiering.** Do-not-contact is E. An unverified email is D. Then the client's own ICP strategy splits the rest: an ICP client or prospect is A, a non-ICP past client is B, a non-ICP prospect is C. A connector is C if it carries a business opportunity (reactivation quality, referrals, open threads), else E. An ICP fit is checked before the E test, so it never lands in E.

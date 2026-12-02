@@ -7,15 +7,15 @@ three things and writes one.
 ```mermaid
 flowchart TD
     subgraph Inputs
-        CT[contacts · Supabase Postgres<br/>title, company, relationship_type,<br/>engagement_shape, narrative,<br/>past_positions, signals, email_status]
-        PR[client profile · Supabase Postgres<br/>strategy key, ICP prose,<br/>anti-ICP prose, size band]
-        HI[client history · Supabase Postgres<br/>delivered ids, reached-out ids,<br/>bad-contact ids]
+        CT["contacts · Supabase<br/>Postgres<br/>title, company,<br/>relationship_type,<br/>engagement_shape,<br/>narrative,<br/>past_positions,<br/>signals,<br/>email_status"]
+        PR["client profile ·<br/>Supabase Postgres<br/>strategy key, ICP<br/>prose,<br/>anti-ICP prose, size<br/>band"]
+        HI["client history ·<br/>Supabase Postgres<br/>delivered ids,<br/>reached-out ids,<br/>bad-contact ids"]
     end
 
-    PR --> REG[strategies.py<br/>registry → IcpVerdict<br/>rules, or Claude Haiku adapter]
+    PR --> REG["strategies.py<br/>registry →<br/>IcpVerdict<br/>rules, or Claude<br/>Haiku adapter"]
     CT --> TIER[tiering.py<br/>assign_tier]
     REG --> TIER
-    TIER --> RANK[tiering.py<br/>assign_ranks: gapless A→B→C]
+    TIER --> RANK["tiering.py<br/>assign_ranks:<br/>gapless A→B→C"]
 
     CT --> SCORE[scoring.py<br/>score_contact]
     REG --> SCORE
@@ -27,7 +27,7 @@ flowchart TD
     CT --> EV
     EV --> SCORE
 
-    SCORE --> AG[agent.py<br/>rank_pool → scan_order]
+    SCORE --> AG["agent.py<br/>rank_pool →<br/>scan_order"]
     RANK --> AG
     HI -->|cooldown| AG
     AG --> OUT[(scores + breakdown<br/>Supabase / SQLite)]
