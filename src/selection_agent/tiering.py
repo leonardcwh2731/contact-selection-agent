@@ -58,6 +58,8 @@ def assign_tier(contact: Contact, profile: ClientProfile) -> Tuple[str, str]:
         return "B", f"past client, not ICP ({verdict.reason})"
     if rel == PROSPECT:
         return "C", f"prospect, not ICP ({verdict.reason})"
+    if verdict.icp:
+        return "C", f"ICP connector: {verdict.reason}"  # an ICP fit never lands in E
 
     ok, why = has_business_opportunity(contact)
     if ok:
