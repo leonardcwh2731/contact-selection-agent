@@ -7,12 +7,12 @@ three things and writes one.
 ```mermaid
 flowchart TD
     subgraph Inputs
-        CT[contacts<br/>title, company, relationship_type,<br/>engagement_shape, narrative,<br/>past_positions, signals, email_status]
-        PR[client profile<br/>strategy key, ICP prose,<br/>anti-ICP prose, size band]
-        HI[client history<br/>delivered ids, reached-out ids,<br/>bad-contact ids]
+        CT[contacts · Supabase Postgres<br/>title, company, relationship_type,<br/>engagement_shape, narrative,<br/>past_positions, signals, email_status]
+        PR[client profile · Supabase Postgres<br/>strategy key, ICP prose,<br/>anti-ICP prose, size band]
+        HI[client history · Supabase Postgres<br/>delivered ids, reached-out ids,<br/>bad-contact ids]
     end
 
-    PR --> REG[strategies.py<br/>registry → IcpVerdict]
+    PR --> REG[strategies.py<br/>registry → IcpVerdict<br/>rules, or Claude Haiku adapter]
     CT --> TIER[tiering.py<br/>assign_tier]
     REG --> TIER
     TIER --> RANK[tiering.py<br/>assign_ranks: gapless A→B→C]
@@ -30,7 +30,8 @@ flowchart TD
     SCORE --> AG[agent.py<br/>rank_pool → scan_order]
     RANK --> AG
     HI -->|cooldown| AG
-    AG --> OUT[(store.py<br/>scores + breakdown<br/>SQLite)]
+    AG --> OUT[(scores + breakdown<br/>Supabase / SQLite)]
+    OUT --> PICK[Daily pick of 3<br/>Claude Sonnet drafts]
 ```
 
 ## Modules
@@ -45,7 +46,9 @@ flowchart TD
 | `evidence.py` | Learns positive and negative word patterns from the client's own history, with minimum samples. |
 | `text.py` | Tokeniser and `mentioned_positively`, the negation-aware mention test. |
 | `agent.py` | `rank_pool` ties it together; `scan_order` puts scored contacts first. |
-| `store.py` | `SelectionStore` protocol, an in-memory store loaded from fixtures, and a SQLite score sink. |
+| `store.py` | `SelectionStore` protocol, an in-memory store loaded from fixtures (default), and a SQLite score sink. |
+| `adapters/supabase_store.py` | Real `SelectionStore` over Supabase Postgres (PostgREST, paginated with `Range`, upsert for scores). Env: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`. |
+| `adapters/claude_icp.py` | Claude Haiku ICP classifier (Anthropic Messages API, short example prompt) and a rule-based mock (default). Env: `ANTHROPIC_API_KEY`. |
 
 ## Data flow for one contact
 
@@ -57,7 +60,7 @@ flowchart TD
 
 ## What runs where in production
 
-In production the inputs live in Postgres and the agent is one step of a nightly
+In production the inputs live in Supabase Postgres and the agent is one step of a nightly
 maintenance package. It runs last, after every step that refreshes the data it
 reads, so the ranking is never a week stale. This repo replaces the database with
 an in-memory store and SQLite, and the refresh steps with fixtures.
