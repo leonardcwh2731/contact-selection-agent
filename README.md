@@ -19,7 +19,7 @@ Before this agent we tried two other ways to get better contacts in front of fou
 ## How it works
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart LR
     C["Contacts,<br/>labelled<br/>(Claude)"] --> T["Sort into<br/>tiers A to E"]
     P["Client's<br/>ideal buyer"] --> S["Client's own<br/>buyer rules"]

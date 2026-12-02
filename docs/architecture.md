@@ -5,7 +5,7 @@ been refreshed (enrichment, relationship extraction, signal detection). It reads
 three things and writes one.
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}}}%%
+%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%
 flowchart TD
     subgraph Inputs["Inputs"]
         CT["Contacts and<br/>relationship<br/>notes"]
