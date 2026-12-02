@@ -23,7 +23,7 @@ from .strategies import icp_verdict
 TIER_ORDER = ("A", "B", "C", "D", "E")
 RANKED_TIERS = ("A", "B", "C")
 
-# Words in strategic_value_type that describe a real opening (example values).
+# Words in strategic_value_type that describe a real opening (production values).
 OPPORTUNITY_WORDS = ("connector", "partner", "buyer", "referral", "deal", "advisor",
                      "mentor", "reactivation")
 

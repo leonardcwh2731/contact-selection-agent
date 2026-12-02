@@ -9,7 +9,7 @@ Every weekday each client gets 3 people from their own network to reconnect with
 ## What this does
 
 - **Tiers** every contact A to E with fixed, explainable rules, and gives A, B and C one gapless rank.
-- **Scores** each reachable contact out of 100 on ICP fit, relationship history, network reach and fresh signals (example weights 40/30/20/10), with a reason for every point.
+- **Scores** each reachable contact out of 100 on ICP fit, relationship history, network reach and fresh signals (production weights 40/30/20/10), with a reason for every point.
 - **Demotes** vendors, suppliers, newsletters and one-sided threads with a buyer-fit gate, without ever deleting them.
 - **Learns** from the client's behaviour: who they reached out to, who they ignored, who they reported as a bad contact, with minimum samples so thin histories stay silent.
 - **Plugs in** a per-client ICP strategy through a small registry, so "good" can mean different things for different clients.
@@ -18,7 +18,7 @@ Every weekday each client gets 3 people from their own network to reconnect with
 
 ```mermaid
 flowchart LR
-    C[Contacts<br/>enriched + extracted] --> T{Tiering}
+    C[Contacts in Supabase Postgres<br/>enriched + extracted<br/>ICP + relationship labels by Claude Haiku] --> T{Tiering}
     P[Client profile<br/>ICP + anti-ICP prose] --> S[ICP strategy<br/>registry]
     S --> T
     T -- "D: unreachable<br/>E: do-not-contact /<br/>no opportunity" --> X[Kept, not ranked]
@@ -30,6 +30,7 @@ flowchart LR
     EV --> ADJ[Learned adjustment]
     BF --> ADJ
     ADJ --> L[Scan list<br/>scored first, then unscored]
+    L --> PK[Operator / Claude Sonnet<br/>picks 3 + drafts emails]
 ```
 
 1. **Tiering.** Do-not-contact is E. An unverified email is D. Then the client's own ICP strategy splits the rest: an ICP client or prospect is A, a non-ICP past client is B, a non-ICP prospect is C. A connector is C if it carries a business opportunity (reactivation quality, referrals, open threads), else E. An ICP fit is checked before the E test, so it never lands in E.
@@ -38,7 +39,7 @@ flowchart LR
 4. **Learning.** Reach-outs teach the positive pattern (job title and company words). Bad-contact reports teach the negative one. Ignored suggestions are a small nudge, applied only for clients who act on most suggestions.
 5. **Scan list.** The score orders the pool. Contacts already suggested stay in cooldown. Anything that could not be scored drops below the scored block instead of mixing two scales.
 
-More detail: [docs/architecture.md](docs/architecture.md).
+The score itself is deterministic Python, no LLM. The language work sits upstream (Claude Haiku labels ICP fit and the relationship shape) and downstream (Claude Sonnet drafts the daily emails for the 3 picks). More detail: [docs/architecture.md](docs/architecture.md).
 
 ## Results in production
 
@@ -98,8 +99,8 @@ The other fictional client has only 4 reach-outs from 40 suggestions, so its lea
 
 - Learn from company category rather than raw company-name words. The demo shows the cost: a fictional company name ("harborline") becomes a negative pattern because it repeats among reported contacts.
 - Track the operator's actual picks against the scan position, to measure how far down the list they still scroll.
-- Calibrate the example weights per client from that pick history instead of setting them by hand.
+- Calibrate the weights per client from that pick history instead of setting them by hand.
 
 ## Stack
 
-Python 3.9+ (standard library only at runtime), SQLite for score persistence, pytest, ruff, Faker for fixtures.
+Python 3.9+ (standard library only at runtime), Supabase Postgres via PostgREST (`adapters/supabase_store.py`), Anthropic Claude Haiku for upstream ICP classification (`adapters/claude_icp.py`; Claude Sonnet drafts the daily emails downstream), SQLite for local score persistence, pytest, ruff, Faker for fixtures. Mocks are the default; real adapters read keys from env (`.env.example`).

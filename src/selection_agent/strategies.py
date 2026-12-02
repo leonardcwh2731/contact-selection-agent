@@ -64,7 +64,7 @@ def icp_verdict(contact: Contact, profile: ClientProfile) -> IcpVerdict:
         return IcpVerdict(False, None, f"strategy error: {type(exc).__name__}")
 
 
-# Shared role vocabulary (example values).
+# Role vocabulary for the two fictional client archetypes (example values).
 LEADER_WORDS = ("chief", "head of", "vp", "vice president", "director", "lead")
 EXEC_WORDS = ("ceo", "founder", "co-founder", "president", "owner", "managing director",
               "general manager", "principal")

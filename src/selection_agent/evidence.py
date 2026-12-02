@@ -28,10 +28,10 @@ from typing import Dict, Iterable, List, Set, Tuple
 from .models import ClientHistory, Contact
 from .text import tokens
 
-# Learning thresholds and sizes (example values).
+# Learning thresholds and sizes (production values, except MIN_TOKEN_SUPPORT).
 MIN_POSITIVE_CONTACTS = 8  # reached-out contacts needed before the positive pattern speaks
 MIN_REACH_RATE = 0.25  # below this, "not reached" carries no information
-MIN_TOKEN_SUPPORT = 3  # one or two people's job titles are never a rule
+MIN_TOKEN_SUPPORT = 3  # example value (production uses 2); 3 keeps fixture name-words quiet
 MAX_AFFINITY_BONUS = 12.0
 MAX_BAD_PATTERN_PENALTY = 14.0
 UNREACHED_PENALTY = 3.0

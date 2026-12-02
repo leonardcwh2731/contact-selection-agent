@@ -27,16 +27,16 @@ from .evidence import Evidence, evidence_adjustment
 from .models import ClientProfile, Contact, DimensionScore, ScoreResult
 from .strategies import icp_verdict
 
-# Dimension weights (example values).
+# Dimension weights (production values).
 W_ICP = 40
 W_RELATIONSHIP = 30
 W_NETWORK = 20
 W_SIGNALS = 10
 
-# ICP level multipliers (example values).
+# ICP level multipliers (production values).
 ICP_LEVEL_SHARE = {1: 1.0, 2: 0.85, 3: 0.70}
 
-# Relationship sub-points (example values).
+# Relationship sub-points (production values).
 PTS_CLIENT_EVIDENCE = 12
 PTS_REACTIVATION = {"high": 9, "medium": 5}
 PTS_RICH_NARRATIVE = 5
@@ -47,12 +47,12 @@ PTS_UNFINISHED = 3
 PTS_FAVOURS = 3
 CC_ONLY_PENALTY = 6
 
-# Network sub-points (example values).
+# Network sub-points (production values).
 NETWORK_TIERS = ((4, 16), (2, 10), (1, 5))  # (distinct past companies, points)
 BIG_NETWORK_CONNECTIONS = 500
 PTS_BIG_NETWORK = 4
 
-# Signal rules (example values).
+# Signal rules (production values).
 SIGNAL_FRESH_DAYS = 90
 MOVE_SIGNALS = frozenset({"job_change", "promotion", "new_role"})
 

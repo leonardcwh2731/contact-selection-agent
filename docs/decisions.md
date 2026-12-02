@@ -33,7 +33,7 @@ function. The fallback is stricter, so it misses some real buyers with odd title
 ## 3. The buyer-fit gate demotes and never deletes
 
 **Decision.** A vendor, newsletter or cold one-sided contact loses points (vendor
-34, newsletter 24, cold 20, all example values). It stays in the pool.
+34, newsletter 24, cold 20: the production values). It stays in the pool.
 
 **Why.** Deleting would hide a misclassification and shrink thin rosters. A large
 penalty is enough: the vendor penalty is larger than network plus signals
@@ -49,7 +49,8 @@ so that cost is small.
 **Decision.** The positive pattern needs at least 8 reach-outs. Ignoring a
 suggestion only costs points when the client acts on at least 25% of suggestions.
 A word needs 3 supporting contacts. A word with any positive support, or a generic
-role word, can never become a negative pattern. All example values.
+role word, can never become a negative pattern. These are the production values,
+except the 3-contact word support (production uses 2; raised here for the fixtures).
 
 **Why.** Reach rates vary widely between clients. For a client who rarely reaches
 out, "not reached" is a fact about their week, not a verdict on the contact. And a

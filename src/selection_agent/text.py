@@ -22,7 +22,7 @@ NEGATORS = (
     "not ", "never ", "no ", "avoid", "except", "rather than", "instead of",
     "exclude", "aren't", "isn't", " but not",
 )
-NEGATION_WINDOW = 60  # characters looked back from the term (example value)
+NEGATION_WINDOW = 60  # characters looked back from the term (production value)
 _CLAUSE_BREAKS = (". ", "; ", "! ", "? ", "\n")
 
 

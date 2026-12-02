@@ -19,13 +19,14 @@ from typing import Tuple
 from .models import SHAPE_COLD, SHAPE_NEWSLETTER, SHAPE_VENDOR, ClientProfile, Contact
 from .text import any_in, lower_join, mentioned_positively
 
-# Penalties (example values). The vendor penalty must exceed the network and
+# Penalties (production values). The vendor penalty must exceed the network and
 # signal weights together, or a fresh hook could lift a vendor back to the top.
 VENDOR_PENALTY = 34.0
 NEWSLETTER_PENALTY = 24.0
 COLD_PENALTY = 20.0  # below vendor: a thin history is recoverable, the wrong side is not
 
-# Supplier crafts that are vendors to any creative-services client (example values).
+# Supplier crafts that are vendors to any creative-services client (shortened from
+# the production list).
 SUPPLIER_COMPANY_TERMS = (
     "post production", "post-production", "visual effects", "color grading",
     "sound design", "equipment rental", "camera rental", "print shop",
