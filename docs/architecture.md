@@ -5,33 +5,34 @@ been refreshed (enrichment, relationship extraction, signal detection). It reads
 three things and writes one.
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart TD
-    subgraph Inputs
-        CT["contacts · Supabase<br/>Postgres<br/>title, company,<br/>relationship_type,<br/>engagement_shape,<br/>narrative,<br/>past_positions,<br/>signals,<br/>email_status"]
-        PR["client profile ·<br/>Supabase Postgres<br/>strategy key, ICP<br/>prose,<br/>anti-ICP prose, size<br/>band"]
-        HI["client history ·<br/>Supabase Postgres<br/>delivered ids,<br/>reached-out ids,<br/>bad-contact ids"]
+    subgraph Inputs["Inputs"]
+        CT["Contacts and<br/>relationship<br/>notes"]
+        PR["Client's<br/>ideal buyer"]
+        HI["Who the<br/>client wrote<br/>to, flagged"]
     end
 
-    PR --> REG["strategies.py<br/>registry →<br/>IcpVerdict<br/>rules, or Claude<br/>Haiku adapter"]
-    CT --> TIER[tiering.py<br/>assign_tier]
+    PR --> REG["Client's own<br/>buyer rules<br/>(or Claude)"]
+    CT --> TIER["Sort into<br/>tiers A to E"]
     REG --> TIER
-    TIER --> RANK["tiering.py<br/>assign_ranks:<br/>gapless A→B→C"]
+    TIER --> RANK["Rank A, then<br/>B, then C"]
 
-    CT --> SCORE[scoring.py<br/>score_contact]
+    CT --> SCORE["Score out<br/>of 100"]
     REG --> SCORE
-    CT --> BF[buyer_fit.py<br/>penalty + reason]
+    CT --> BF["Push vendors<br/>down"]
     PR --> BF
     BF --> SCORE
 
-    HI --> EV[evidence.py<br/>build_evidence]
+    HI --> EV["Learn from<br/>past picks"]
     CT --> EV
     EV --> SCORE
 
-    SCORE --> AG["agent.py<br/>rank_pool →<br/>scan_order"]
+    SCORE --> AG["Order the<br/>list to scan"]
     RANK --> AG
-    HI -->|cooldown| AG
-    AG --> OUT[(scores + breakdown<br/>Supabase / SQLite)]
-    OUT --> PICK[Daily pick of 3<br/>Claude Sonnet drafts]
+    HI -->|"skip recent<br/>picks"| AG
+    AG --> OUT[("Save scores<br/>and reasons")]
+    OUT --> PICK["Pick 3 and<br/>draft emails<br/>(Claude)"]
 ```
 
 ## Modules

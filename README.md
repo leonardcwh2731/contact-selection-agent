@@ -17,29 +17,30 @@ Every weekday each client gets 3 people from their own network to reconnect with
 ## How it works
 
 ```mermaid
+%%{init: {"flowchart": {"htmlLabels": false}}}%%
 flowchart LR
-    C["Contacts in Supabase<br/>Postgres<br/>enriched + extracted<br/>ICP + relationship<br/>labels by Claude<br/>Haiku"] --> T{Tiering}
-    P[Client profile<br/>ICP + anti-ICP prose] --> S[ICP strategy<br/>registry]
+    C["Contacts,<br/>labelled<br/>(Claude)"] --> T["Sort into<br/>tiers A to E"]
+    P["Client's<br/>ideal buyer"] --> S["Client's own<br/>buyer rules"]
     S --> T
-    T -- "D: unreachable<br/>E: do-not-contact /<br/>no opportunity" --> X[Kept, not ranked]
-    T -- "A / B / C" --> R[Gapless rank<br/>A then B then C]
-    R --> SC["100-point score<br/>ICP 40 · history 30<br/>network 20 · signals<br/>10"]
+    T -->|"D or E"| X["Kept, not<br/>ranked"]
+    T -->|"A, B or C"| R["Rank A, then<br/>B, then C"]
+    R --> SC["Score out<br/>of 100"]
     S --> SC
-    SC --> BF["Buyer-fit gate<br/>evidence → lexicon →<br/>anti-ICP"]
-    H["Client history<br/>reached / ignored /<br/>reported"] --> EV["Evidence<br/>min samples, per<br/>client"]
-    EV --> ADJ[Learned adjustment]
+    SC --> BF["Push vendors<br/>down"]
+    H["What the<br/>client did<br/>before"] --> EV["Learn from<br/>past picks"]
+    EV --> ADJ["Adjust<br/>the score"]
     BF --> ADJ
-    ADJ --> L["Scan list<br/>scored first, then<br/>unscored"]
-    L --> PK["Operator / Claude<br/>Sonnet<br/>picks 3 + drafts<br/>emails"]
+    ADJ --> L["Order the<br/>list to scan"]
+    L --> PK["Pick 3 and<br/>draft emails<br/>(Claude)"]
 ```
 
-1. **Tiering.** Do-not-contact is E. An unverified email is D. Then the client's own ICP strategy splits the rest: an ICP client or prospect is A, a non-ICP past client is B, a non-ICP prospect is C. A connector is C if it carries a business opportunity (reactivation quality, referrals, open threads), else E. An ICP fit is checked before the E test, so it never lands in E.
-2. **Score.** Four dimensions in the operator's priority order. Network counts *distinct* past companies, because three promotions at one employer open one account, not three. Signals only count when fresh and relevant to the person's job.
-3. **Buyer-fit gate.** Vendor evidence from the relationship comes first, then a narrow supplier lexicon, then the client's anti-ICP prose read with a negation-aware test. "Must be a brand, not an agency" refuses agencies; "we sell to independent agencies" keeps them.
-4. **Learning.** Reach-outs teach the positive pattern (job title and company words). Bad-contact reports teach the negative one. Ignored suggestions are a small nudge, applied only for clients who act on most suggestions.
-5. **Scan list.** The score orders the pool. Contacts already suggested stay in cooldown. Anything that could not be scored drops below the scored block instead of mixing two scales.
+1. **Sort into tiers A to E.** Do-not-contact is E. An unverified email is D. Then the client's own buyer rules (their ideal client profile, or ICP) split the rest: an ICP client or prospect is A, a non-ICP past client is B, a non-ICP prospect is C. A connector is C if there is a business opportunity (a good chance to reactivate, referrals, open threads), else E. ICP fit is checked before the E test, so an ICP fit never lands in E.
+2. **Score out of 100.** Four parts in the operator's priority order: ideal client fit 40, shared history 30, network 20, signals 10. Network counts *different* past companies, because three promotions at one employer open one account, not three. Signals only count when fresh and relevant to the person's job.
+3. **Push vendors down.** Evidence from the relationship that the person sells to the client comes first, then a short list of supplier words, then the client's own "not a fit" description, read so that a "not" is understood. "Must be a brand, not an agency" turns agencies away; "we sell to independent agencies" keeps them.
+4. **Learn from past picks.** People the client actually emailed teach what a good pick looks like (job title and company words). Bad-contact reports teach what a bad one looks like. Suggestions the client ignored are a small nudge, used only for clients who act on most suggestions.
+5. **Order the list to scan.** The score orders the pool. Contacts already suggested stay out while they cool down. Anything that could not be scored goes below the scored block instead of mixing two scales.
 
-The score itself is deterministic Python, no LLM. The language work sits upstream (Claude Haiku labels ICP fit and the relationship shape) and downstream (Claude Sonnet drafts the daily emails for the 3 picks). More detail: [docs/architecture.md](docs/architecture.md).
+The score itself is fixed rules, with no AI. The language work sits before it (Claude Haiku labels ideal-client fit and the shape of the relationship) and after it (Claude Sonnet drafts the daily emails for the 3 picks). More detail: [docs/architecture.md](docs/architecture.md).
 
 ## Results in production
 
