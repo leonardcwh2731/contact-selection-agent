@@ -1,0 +1,24 @@
+[
+  {
+    "client_id": "brand-side",
+    "name": "Lumenframe Studio (fictional)",
+    "strategy": "brand_side",
+    "ideal_company_profile": "Mid-market consumer brands with in-house marketing teams, not agencies. Apparel, beverage, skincare and outdoor goods.",
+    "target_contact_profile": "Creative, marketing, brand and content leaders.",
+    "anti_icp": "Must be a brand. Not an agency, PR firm or production studio. Not the software platforms we integrate with.",
+    "industry_context": "Our vendors are post-production houses, colorists and rental shops.",
+    "staff_min": 100,
+    "staff_max": 2000
+  },
+  {
+    "client_id": "agency-side",
+    "name": "Copperline Advisory (fictional)",
+    "strategy": "agency_side",
+    "ideal_company_profile": "Independent creative agencies and PR firms with 10-200 staff.",
+    "target_contact_profile": "Agency owners, founders and managing directors.",
+    "anti_icp": "Not in-house brand teams. Not freelancers. Not software platforms.",
+    "industry_context": "",
+    "staff_min": 10,
+    "staff_max": 200
+  }
+]
