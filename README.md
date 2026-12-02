@@ -1,6 +1,6 @@
 # Contact Selection Agent: ranks ~600 dormant contacts so the best 3 are on page one
 
-> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/relationship-digest).
+> Part of Relationship Digest, a system I built and run in production for B2B creative agencies. See the [hub repo](https://github.com/leonardcwh2731/veraops).
 
 ## The problem
 
