@@ -61,7 +61,9 @@ class Contact:
     email_status: str = "verified"
     has_billing_relationship: bool = False
     revenue_total: float = 0.0
-    project_count: int = 0
+    project_count: int = 0  # delivered projects
+    last_interaction_date: str = ""  # ISO date of the last two-way contact
+    last_touch_company: str = ""  # company the contact was at during that contact
     reactivation_quality: str = "low"  # high / medium / low
     strategic_value_type: str = ""
     narrative: str = ""

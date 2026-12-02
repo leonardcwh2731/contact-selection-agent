@@ -74,7 +74,24 @@ just kept ranking high.
 **Trade-off.** It is a heuristic, not a parser. Unusual phrasing can still fool it,
 so the prose rule is the last of the three buyer-fit sources, not the first.
 
-## 6. Scored above unscored, never interleaved
+## 6. Tiers come from ICP and client evidence, not from a label
+
+**Decision.** Not an ICP fit is C. An ICP fit is A only with client evidence
+(billing, revenue or a delivered project) and a conversation in the last six
+months; every other ICP fit is B. Evidence earned at a company the person has
+since left does not count.
+
+**Why.** The earlier rules trusted a "client" or "prospect" label and sent
+connectors with no visible opportunity to E. Labels drift, and E hid reachable
+people who were simply not buyers. Billing and delivered work are facts on the
+row. A client who has been silent for half a year is a past client to win back,
+which is exactly what the digest is for, so they sit in B rather than A.
+
+**Trade-off.** A new ICP contact with no paid history waits in B even when the
+relationship is warm, and a long-silent client loses the top tier. The score, not
+the tier, orders the scan list, so a strong B contact can still be near the top.
+
+## 7. Scored above unscored, never interleaved
 
 **Decision.** The scan list puts every scored contact first, then unscored ones in
 their previous rank order.

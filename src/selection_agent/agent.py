@@ -62,7 +62,7 @@ def rank_pool(
     reasons: Dict[str, str] = {}
     results: Dict[str, ScoreResult] = {}
     for c in contacts:
-        tiers[c.id], reasons[c.id] = assign_tier(c, profile)
+        tiers[c.id], reasons[c.id] = assign_tier(c, profile, today)
         if precomputed and c.id in precomputed:
             results[c.id] = precomputed[c.id]
         elif tiers[c.id] in RANKED_TIERS:

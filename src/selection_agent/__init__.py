@@ -7,11 +7,11 @@ from .evidence import Evidence, build_evidence, evidence_adjustment
 from .models import ClientHistory, ClientProfile, Contact, Position, Signal
 from .scoring import score_contact
 from .strategies import IcpVerdict, icp_verdict, register_strategy
-from .tiering import assign_ranks, assign_tier, has_business_opportunity
+from .tiering import assign_ranks, assign_tier, client_evidence
 
 __all__ = [
     "ClientHistory", "ClientProfile", "Contact", "Evidence", "IcpVerdict", "PoolRanking",
     "Position", "Signal", "assign_ranks", "assign_tier", "build_evidence", "buyer_fit",
-    "evidence_adjustment", "has_business_opportunity", "icp_verdict", "rank_pool",
+    "client_evidence", "evidence_adjustment", "icp_verdict", "rank_pool",
     "register_strategy", "run", "scan_order", "score_contact",
 ]

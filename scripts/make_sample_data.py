@@ -4,7 +4,8 @@ Everything here is fake: Faker names with a fixed seed, @example.com emails and
 invented company names. The mix of contact archetypes mirrors the shapes that
 make selection hard: real buyers, vendors with rich billing histories, software
 platforms the client integrates with, rival agencies, newsletters, one-sided
-cold threads, cc-only contacts, do-not-contact flags and unverified emails.
+cold threads, cc-only contacts, do-not-contact flags, unverified emails, long
+silences and people who have moved company since the last conversation.
 
 Run:  python scripts/make_sample_data.py
 """
@@ -221,6 +222,10 @@ def make_contact(cid: str, client_id: str, archetype: str, used_emails: set) -> 
         c.update(job_title="Freelance Strategist", relationship_type="connector",
                  reactivation_quality="medium", narrative=narrative("some"))
 
+    days_ago = rng.choice([rng.randint(20, 180), rng.randint(200, 1400)])
+    c["last_interaction_date"] = (AS_OF - timedelta(days=days_ago)).isoformat()
+    if rng.random() < 0.08:  # moved on since the last conversation
+        c["last_touch_company"] = company(kind)[0]
     c["past_positions"] = positions(rng.choice([0, 1, 2, 3, 4, 5]))
     funcs = ["marketing", "brand", "creative"]
     c["signals"] = signals(fresh, funcs)

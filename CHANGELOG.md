@@ -3,6 +3,14 @@
 What changed in the production selection logic, and why. Anonymised; this repo
 is a clean re-implementation of the pattern.
 
+## 2026-12-02: The demo now uses the current tier rules
+`tiering.py` in this repo now follows the production tier rules from 2026-06-19
+instead of the May 2026 rules: not an ICP fit is C, an ICP fit with client
+evidence is A, any other ICP fit is B. It also includes the two refinements
+production added in July 2026: an ICP client silent for more than six months drops
+to B, and evidence earned at a company the person has since left does not count.
+The sample data gained a last-interaction date and a last-contact company.
+
 ## 2026-09-18: Buyer-fit gate and learning from client behaviour
 Vendors were sitting near the top of several clients' lists. The data to catch
 them was already on the row (extraction had labelled the relationship as "they
@@ -38,8 +46,7 @@ like broad reach. Now counts distinct past companies.
 ## 2026-06-19: Tiers split by ICP, then by client evidence
 The tier rules were rebuilt: not an ICP fit is C, an ICP fit with client evidence
 (billing, revenue or a delivered project) is A, any other ICP fit is B. The
-business-opportunity test for E was removed. The demo in this repo keeps the
-earlier rules below.
+business-opportunity test for E was removed.
 
 ## 2026-06-01: The window counts usable contacts only
 "Top 100" used to mean 100 raw rank rows, many of them unreachable or unsuitable.
